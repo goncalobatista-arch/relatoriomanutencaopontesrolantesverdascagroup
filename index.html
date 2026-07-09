@@ -460,11 +460,7 @@ function go(id){
   document.getElementById(id).classList.add('active');
   window.scrollTo(0,0);
   if(id==='s-hist')renderHist();
-  if(id==='s-home')async function init(){
-  await loadRecs();
-  renderHome();
-}
-init();
+  if(id==='s-home'){await loadRecs();renderHome();}
 }
 function goNew(){reset();go('s-f1');}
 function v(id){return(document.getElementById(id)||{}).value||'';}
@@ -825,6 +821,15 @@ window.addEventListener('appinstalled', function () {
   var btn = document.getElementById('install-btn');
   if (btn) btn.style.display = 'none';
 });
+
+async function init(){
+  await loadRecs();
+  renderHome();
+}
+init();
+
+async function init(){await loadRecs();renderHome();}
+init();
 </script>
 
 <div id="install-btn" style="display:none;position:fixed;bottom:calc(var(--nav) + 12px);left:50%;transform:translateX(-50%);background:#fff;border:0.5px solid #bfdbfe;border-radius:14px;padding:12px 20px;z-index:99;align-items:center;gap:10px;box-shadow:0 4px 20px rgba(0,0,0,.15);white-space:nowrap;cursor:pointer" onclick="installApp()">
